@@ -1,0 +1,96 @@
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Segoe UI', sans-serif; /* Modern font */
+  color: #fff;
+  background: #111;
+  scroll-behavior: smooth;
+  text-align: center; /* Center all text */
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Background Video */
+.bg-video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  transition: opacity 1s ease;
+}
+
+/* Overlay Content */
+.overlay {
+  padding-top: 100px;
+}
+
+/* Profile Picture */
+.profile-pic {
+  width: 150px;
+  border-radius: 50%;
+  margin-top: 20px;
+  box-shadow: 0 0 10px #fff;
+}
+
+/* Section Styling */
+section {
+  padding: 60px 20px;
+  background: rgba(104, 105, 90, 0.568);
+  margin: 20px auto;
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+  max-width: 800px;
+}
+
+/* Section Reveal */
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Activity Gallery */
+.activity-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.activity-gallery img {
+  width: 200px;
+  margin: 10px;
+  border-radius: 8px;
+}
+
+/* Language Buttons */
+.language-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.language-buttons button {
+  margin: 5px;
+  padding: 10px 20px;
+  background: #ffcc00;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #000;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00; /* Glowing effect */
+  transition: transform 0.3s ease;
+}
+.language-buttons button:hover {
+  transform: scale(1.05);
+}

@@ -1,0 +1,9 @@
+[
+  { name: "Google हिन्दी", lang: "hi-IN" },
+  { name: "Microsoft David Desktop", lang: "en-US" },
+  { name: "Google தமிழ்", lang: "ta-IN" },
+    { name: "Google తెలుగు", lang: "te-IN" },
+    { name: "Google ಕನ್ನಡ", lang: "kn-IN" },
+  
+]   
+   

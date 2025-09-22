@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anirudh M Mudambi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hero">
+  <video autoplay muted class="bg-video" id="bgVideo">
+    <source src="ani.mp4.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  <div class="overlay">
+    <h1>Anirudh M Mudambi</h1>
+    <p>Computer Science Engineer | Problem Solver | Team Player</p>
+     </div>
+</div>
+
+  <section id="about" class="glass">
+  <h2>About Me</h2>
+  <div class="about-content">
+    <p>
+      I'm Anirudh M Mudambi, a passionate Computer Science Engineer who thrives on solving layout challenges, building responsive websites, and blending technical precision with visual polish. I enjoy working in teams, learning new technologies, and infusing cultural creativity into my projects.
+    </p>
+  </div>
+</section>
+
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul>
+      <li><strong>College:</strong> KS Institute of Technology, Bengaluru (2022–2026) –</li>
+      <li><strong>PUC:</strong> Jyothy Composite PU College (2020–2022) –</li>
+      <li><strong>School:</strong> Silicon City Academy (2010–2020) –</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills & Upskilling</h2>
+    <ul>
+      <li>Languages: Python, C/C++, Java, HTML/CSS</li>
+      <li>Tools: GitHub, AWS, Azure, Eclipse, DBMS, DevOps, Figma</li>
+      <li>Soft Skills: Planning, Communication, Analytical Thinking</li>
+      <li>Currently Upskilling: Kotlin, UI/UX Design, Cloud Platforms</li>
+    </ul>
+  </section>
+
+  <section id="activities">
+    <h2>Co-Curricular Activities</h2>
+    <ul>
+      <li>Organizing Committee – The Great Bengaluru Hackathon</li>
+      <li>Volunteer – Sentinel Hack 2025</li>
+      <li>College Band – 2nd Prize at VTU FEST</li>
+      <li>Participant – Nisvaarth Marathon (2024, 2025)</li>
+    </ul>
+    <div class="activity-gallery">
+      <img src="images/activity1.jpg" alt="Activity 1" />
+      <img src="images/activity2.jpg" alt="Activity 2" />
+    </div>
+  </section>
+
+  <section id="languages">
+  <h2>Languages Known</h2>
+  <div class="language-buttons">
+    <button onclick="greet('English')">English</button>
+    <button onclick="greet('Tamil')">தமிழ்</button>
+    <button onclick="greet('Kannada')">ಕನ್ನಡ</button>
+    <button onclick="greet('Hindi')">हिंदी</button>
+    <button onclick="greet('Telugu')">తెలుగు</button>
+    <button onclick="greet('Sanskrit')">संस्कृतम्</button>
+  </div>
+  <p id="greeting"></p>
+
+<script>
+  const greetings = {
+    English: { text: "Hello! Nice to meet you.", lang: "en-IN" },
+    Tamil: { text: "வணக்கம்! உங்களை சந்தித்ததில் மகிழ்ச்சி.", lang: "ta-IN" },
+    Kannada: { text: "ನಮಸ್ಕಾರ! ನಿಮ್ಮನ್ನು ಭೇಟಿಯಾದದ್ದು ಸಂತೋಷ.", lang: "kn-IN" },
+    Hindi: { text: "नमस्ते! आपसे मिलकर खुशी हुई।", lang: "hi-IN" },
+    Telugu: { text: "నమస్తే! మిమ్మల్ని కలవడం ఆనందంగా ఉంది.", lang: "te-IN" },
+    Sanskrit: { text: "नमः! त्वां दृष्ट्वा सुखं मे जातम्।", lang: "hi-IN" } // fallback to Hindi
+  };
+
+  let availableVoices = [];
+
+  function loadVoices() {
+    availableVoices = speechSynthesis.getVoices();
+    console.log("Available voices:", availableVoices);
+  }
+
+  // Load voices when available
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+
+  function greet(language) {
+    const greeting = greetings[language];
+    document.getElementById("greeting").innerText = greeting.text;
+
+    const utterance = new SpeechSynthesisUtterance(greeting.text);
+    utterance.lang = greeting.lang;
+    utterance.rate = 1;
+    utterance.pitch = 1;
+
+    // Try to match voice by language or name
+    const match = availableVoices.find(v =>
+      v.lang === greeting.lang ||
+      v.name.toLowerCase().includes(language.toLowerCase())
+    );
+
+    if (match) {
+      utterance.voice = match;
+      console.log(`Using voice: ${match.name}`);
+    } else {
+      console.warn(`No matching voice found for ${language}. Using default.`);
+    }
+
+    speechSynthesis.speak(utterance);
+  }
+</script>
+</section>
+
+
+
+</section>
+  <section id="connect" class="glass">
+  <h2>Connect With Me</h2>
+  <div class="connect-grid">
+    <div class="connect-block">
+      <h3>GitHub</h3>
+      <p>Explore my projects and contributions:</p>
+      <a href="https://github.com/AnirudhM" target="_blank">github.com/AnirudhM</a>
+    </div>
+    <div class="connect-block">
+      <h3>LinkedIn</h3>
+      <p>Connect with me professionally:</p>
+      <a href="https://linkedin.com/in/anirudhM" target="_blank">linkedin.com/in/anirudhM</a>
+    </div>
+  </div>
+</section>
+
+  <script src="script.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</body>
+</html>
